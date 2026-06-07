@@ -1,0 +1,786 @@
+/* =====================================================
+   CARRERA DE RAÍCES
+   BISECCIÓN VS NEWTON-RAPHSON
+   ESTILOS SCI-FI DASHBOARD
+===================================================== */
+
+/* =====================================================
+   VARIABLES GLOBALES
+===================================================== */
+
+:root {
+
+    --bg-primary: #1E1E2F;
+    --bg-secondary: #25253A;
+    --bg-card: rgba(255, 255, 255, 0.08);
+
+    --cyan: #00F3FF;
+    --cyan-dark: #00C6D0;
+
+    --magenta: #FF003C;
+    --magenta-dark: #D90035;
+
+    --success: #00ff99;
+    --warning: #ffcc00;
+
+    --white: #ffffff;
+    --gray: #cfcfcf;
+    --light: #f8f9fa;
+
+    --glass-border:
+        rgba(255,255,255,0.15);
+
+    --shadow:
+        0 8px 32px rgba(0,0,0,.35);
+
+    --transition:
+        all .3s ease;
+}
+
+/* =====================================================
+   RESET
+===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    background:
+        linear-gradient(
+            135deg,
+            #1E1E2F 0%,
+            #232338 35%,
+            #2a2a45 100%
+        );
+
+    color:white;
+
+    min-height:100vh;
+
+    font-family:
+        "Segoe UI",
+        Tahoma,
+        Geneva,
+        Verdana,
+        sans-serif;
+
+    overflow-x:hidden;
+}
+
+/* =====================================================
+   SCROLLBAR
+===================================================== */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#191927;
+}
+
+::-webkit-scrollbar-thumb{
+    background:var(--cyan);
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:var(--cyan-dark);
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.main-header{
+
+    padding:25px;
+
+    border-bottom:
+        1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(10px);
+
+    background:
+        rgba(0,0,0,.15);
+}
+
+.title-glow{
+
+    font-size:2.4rem;
+    font-weight:800;
+
+    color:white;
+
+    text-shadow:
+        0 0 8px var(--cyan),
+        0 0 15px var(--cyan),
+        0 0 30px var(--cyan);
+}
+
+.subtitle{
+
+    color:#d7d7d7;
+
+    margin-top:10px;
+
+    font-size:1rem;
+}
+
+/* =====================================================
+   COLORES UTILIDAD
+===================================================== */
+
+.cyan-text{
+    color:var(--cyan);
+}
+
+.magenta-text{
+    color:var(--magenta);
+}
+
+/* =====================================================
+   TARJETAS GLASSMORPHISM
+===================================================== */
+
+.glass-card{
+
+    background:
+        rgba(255,255,255,.05);
+
+    border:
+        1px solid var(--glass-border);
+
+    backdrop-filter:
+        blur(12px);
+
+    -webkit-backdrop-filter:
+        blur(12px);
+
+    border-radius:20px;
+
+    padding:22px;
+
+    box-shadow:var(--shadow);
+
+    transition:var(--transition);
+}
+
+.glass-card:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.45);
+}
+
+/* =====================================================
+   TITULOS
+===================================================== */
+
+.section-title{
+
+    font-weight:700;
+
+    letter-spacing:.5px;
+}
+
+.section-title i{
+
+    margin-right:8px;
+}
+
+/* =====================================================
+   INPUTS
+===================================================== */
+
+.custom-input{
+
+    background:
+        rgba(255,255,255,.08) !important;
+
+    border:
+        1px solid rgba(255,255,255,.15);
+
+    color:white !important;
+
+    border-radius:12px;
+
+    padding:12px;
+}
+
+.custom-input:focus{
+
+    border-color:var(--cyan);
+
+    box-shadow:
+        0 0 15px rgba(0,243,255,.4);
+
+    background:
+        rgba(255,255,255,.12);
+}
+
+.custom-input::placeholder{
+
+    color:#bbbbbb;
+}
+
+.form-label{
+
+    color:#ececec;
+
+    font-weight:600;
+}
+
+/* ==========================================
+   SELECT CASOS PREDEFINIDOS
+========================================== */
+
+.form-select,
+.form-select:focus {
+
+    background:
+        rgba(255,255,255,.08) !important;
+
+    color:white !important;
+
+    border:
+        1px solid rgba(255,255,255,.15);
+
+    box-shadow:none;
+}
+
+.form-select option {
+
+    background:#1E1E2F;
+
+    color:white;
+}
+
+/* Texto inicial */
+
+#presetSelect {
+
+    color:#cccccc;
+}
+/* =====================================================
+   BOTONES
+===================================================== */
+
+.btn-cyan{
+
+    background:var(--cyan);
+
+    border:none;
+
+    color:black;
+
+    font-weight:700;
+
+    transition:var(--transition);
+}
+
+.btn-cyan:hover{
+
+    background:white;
+
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 0 25px var(--cyan);
+}
+
+.btn-outline-light:hover{
+
+    box-shadow:
+        0 0 15px rgba(255,255,255,.35);
+}
+
+/* =====================================================
+   PANEL DE ESTADO
+===================================================== */
+
+.info-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:12px;
+
+    padding:10px;
+
+    background:
+        rgba(255,255,255,.05);
+
+    border-radius:10px;
+}
+
+.info-item strong{
+
+    color:var(--cyan);
+}
+
+/* =====================================================
+   CHART
+===================================================== */
+
+.chart-card{
+
+    min-height:650px;
+}
+
+.chart-status{
+
+    background:rgba(0,255,120,.15);
+
+    color:#00ff7b;
+
+    padding:8px 14px;
+
+    border-radius:20px;
+
+    font-size:.8rem;
+
+    font-weight:700;
+
+    border:
+        1px solid rgba(0,255,120,.3);
+
+    animation:pulseLive 1.5s infinite;
+}
+
+@keyframes pulseLive{
+
+    0%{
+        opacity:.5;
+    }
+
+    50%{
+        opacity:1;
+    }
+
+    100%{
+        opacity:.5;
+    }
+}
+
+#functionChart{
+
+    width:100% !important;
+    height:550px !important;
+}
+
+/* =====================================================
+   PROGRESS BAR
+===================================================== */
+
+.custom-progress{
+
+    height:24px;
+
+    border-radius:50px;
+
+    overflow:hidden;
+
+    background:
+        rgba(255,255,255,.08);
+}
+
+.progress-cyan{
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--cyan),
+            #61f9ff
+        );
+
+    transition:width .5s ease;
+}
+
+.progress-magenta{
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--magenta),
+            #ff5078
+        );
+
+    transition:width .5s ease;
+}
+
+/* =====================================================
+   ESTADÍSTICAS
+===================================================== */
+
+.method-stats{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:10px;
+
+    margin-bottom:15px;
+}
+
+.stat-box{
+
+    background:
+        rgba(255,255,255,.05);
+
+    padding:12px;
+
+    border-radius:12px;
+
+    text-align:center;
+}
+
+.stat-box span{
+
+    display:block;
+
+    font-size:.85rem;
+
+    color:#bbbbbb;
+}
+
+.stat-box strong{
+
+    display:block;
+
+    margin-top:5px;
+
+    font-size:1rem;
+
+    color:white;
+}
+
+/* =====================================================
+   LOGS
+===================================================== */
+
+.log-container{
+
+    height:260px;
+
+    overflow-y:auto;
+
+    padding:10px;
+
+    border-radius:15px;
+
+    background:
+        rgba(0,0,0,.25);
+
+    border:
+        1px solid rgba(255,255,255,.08);
+}
+
+.log-entry{
+
+    padding:10px;
+
+    margin-bottom:10px;
+
+    border-radius:10px;
+
+    font-size:.88rem;
+
+    animation:fadeLog .3s ease;
+}
+
+.log-bisection{
+
+    border-left:
+        4px solid var(--cyan);
+
+    background:
+        rgba(0,243,255,.08);
+}
+
+.log-newton{
+
+    border-left:
+        4px solid var(--magenta);
+
+    background:
+        rgba(255,0,60,.08);
+}
+
+@keyframes fadeLog{
+
+    from{
+
+        opacity:0;
+        transform:translateY(10px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+}
+
+/* =====================================================
+   BADGES DE MÉTODO
+===================================================== */
+
+.method-badge{
+
+    display:inline-block;
+
+    padding:4px 10px;
+
+    border-radius:20px;
+
+    font-size:.75rem;
+
+    font-weight:700;
+}
+
+.badge-bisection{
+
+    background:
+        rgba(0,243,255,.15);
+
+    color:var(--cyan);
+}
+
+.badge-newton{
+
+    background:
+        rgba(255,0,60,.15);
+
+    color:var(--magenta);
+}
+
+/* =====================================================
+   RESULTADOS
+===================================================== */
+
+.winner-card{
+
+    animation:winnerGlow 2s infinite;
+}
+
+@keyframes winnerGlow{
+
+    0%{
+
+        box-shadow:
+            0 0 10px rgba(255,255,255,.1);
+
+    }
+
+    50%{
+
+        box-shadow:
+            0 0 25px rgba(0,243,255,.45);
+
+    }
+
+    100%{
+
+        box-shadow:
+            0 0 10px rgba(255,255,255,.1);
+
+    }
+}
+
+.root-found{
+
+    color:var(--success);
+
+    font-weight:700;
+}
+
+/* =====================================================
+   TABLAS (SI SE USAN)
+===================================================== */
+
+.table-dark-custom{
+
+    background:
+        rgba(255,255,255,.05);
+
+    color:white;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.footer{
+
+    margin-top:30px;
+
+    padding:20px;
+
+    color:#bdbdbd;
+
+    border-top:
+        1px solid rgba(255,255,255,.08);
+}
+
+/* =====================================================
+   EFECTOS DE BRILLO
+===================================================== */
+
+.neon-cyan{
+
+    box-shadow:
+        0 0 10px var(--cyan),
+        0 0 20px var(--cyan);
+}
+
+.neon-magenta{
+
+    box-shadow:
+        0 0 10px var(--magenta),
+        0 0 20px var(--magenta);
+}
+
+/* =====================================================
+   ANIMACIONES
+===================================================== */
+
+.float-animation{
+
+    animation:floatCard 4s ease-in-out infinite;
+}
+
+@keyframes floatCard{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-5px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+}
+
+/* =====================================================
+   SWEETALERT PERSONALIZADO
+===================================================== */
+
+.swal2-popup{
+
+    background:#232338 !important;
+
+    color:white !important;
+
+    border:
+        1px solid rgba(255,255,255,.15);
+}
+
+.swal2-title{
+
+    color:white !important;
+}
+
+.swal2-confirm{
+
+    background:var(--cyan) !important;
+
+    color:black !important;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width:1200px){
+
+    .chart-card{
+
+        min-height:auto;
+    }
+
+    #functionChart{
+
+        height:450px !important;
+    }
+}
+
+@media (max-width:992px){
+
+    .main-header{
+
+        text-align:center;
+    }
+
+    .title-glow{
+
+        font-size:2rem;
+    }
+
+    .chart-card{
+
+        margin-top:10px;
+    }
+}
+
+@media (max-width:768px){
+
+    #functionChart{
+
+        height:350px !important;
+    }
+
+    .title-glow{
+
+        font-size:1.7rem;
+    }
+
+    .glass-card{
+
+        padding:18px;
+    }
+
+    .method-stats{
+
+        grid-template-columns:1fr;
+    }
+}
+
+@media (max-width:576px){
+
+    .title-glow{
+
+        font-size:1.4rem;
+    }
+
+    .subtitle{
+
+        font-size:.9rem;
+    }
+
+    .custom-input{
+
+        font-size:.9rem;
+    }
+
+    .log-container{
+
+        height:220px;
+    }
+}
