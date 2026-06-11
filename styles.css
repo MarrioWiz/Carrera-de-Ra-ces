@@ -304,6 +304,33 @@ body{
         0 0 15px rgba(255,255,255,.35);
 }
 
+.btn-guide{
+
+    background:
+        rgba(255,255,255,.08);
+
+    border:
+        1px solid rgba(255,255,255,.18);
+
+    color:white;
+
+    font-weight:700;
+
+    transition:var(--transition);
+}
+
+.btn-guide:hover{
+
+    color:black;
+
+    background:var(--warning);
+
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 0 18px rgba(255,204,0,.45);
+}
+
 /* =====================================================
    PANEL DE ESTADO
 ===================================================== */
@@ -327,6 +354,69 @@ body{
 .info-item strong{
 
     color:var(--cyan);
+}
+
+/* =====================================================
+   GUIA RAPIDA
+===================================================== */
+
+.guide-card{
+
+    border-color:
+        rgba(255,204,0,.28);
+}
+
+.guide-list{
+
+    margin:0;
+
+    padding-left:22px;
+}
+
+.guide-list li{
+
+    margin-bottom:10px;
+
+    color:#eeeeee;
+
+    line-height:1.45;
+}
+
+.guide-list strong{
+
+    color:var(--warning);
+}
+
+.guide-tip{
+
+    display:flex;
+
+    gap:10px;
+
+    align-items:flex-start;
+
+    margin-top:16px;
+
+    padding:12px;
+
+    color:#fff7c7;
+
+    background:
+        rgba(255,204,0,.10);
+
+    border:
+        1px solid rgba(255,204,0,.18);
+
+    border-radius:12px;
+
+    font-size:.9rem;
+}
+
+.guide-tip i{
+
+    color:var(--warning);
+
+    margin-top:2px;
 }
 
 /* =====================================================
@@ -704,6 +794,101 @@ body{
     color:black !important;
 }
 
+.guide-modal{
+
+    display:grid;
+
+    gap:12px;
+
+    text-align:left;
+}
+
+.guide-modal-step{
+
+    display:grid;
+
+    grid-template-columns:42px 1fr;
+
+    gap:14px;
+
+    align-items:start;
+
+    padding:14px;
+
+    background:
+        rgba(255,255,255,.06);
+
+    border:
+        1px solid rgba(255,255,255,.12);
+
+    border-radius:14px;
+}
+
+.guide-modal-step span{
+
+    display:grid;
+
+    place-items:center;
+
+    width:42px;
+    height:42px;
+
+    color:#111;
+
+    background:var(--cyan);
+
+    border-radius:50%;
+
+    font-weight:800;
+
+    box-shadow:
+        0 0 16px rgba(0,243,255,.35);
+}
+
+.guide-modal-step b{
+
+    display:block;
+
+    margin-bottom:4px;
+
+    color:white;
+}
+
+.guide-modal-step p{
+
+    margin:0;
+
+    color:#d8d8d8;
+
+    line-height:1.45;
+}
+
+.guide-modal-note{
+
+    display:flex;
+
+    gap:10px;
+
+    align-items:center;
+
+    padding:13px 14px;
+
+    color:#fff7c7;
+
+    background:
+        rgba(255,204,0,.12);
+
+    border:
+        1px solid rgba(255,204,0,.24);
+
+    border-radius:14px;
+}
+
+.guide-modal-note i{
+
+    color:var(--warning);
+}
+
 /* =====================================================
    RESPONSIVE
 ===================================================== */
@@ -782,5 +967,10 @@ body{
     .log-container{
 
         height:220px;
+    }
+
+    .guide-modal-step{
+
+        grid-template-columns:1fr;
     }
 }

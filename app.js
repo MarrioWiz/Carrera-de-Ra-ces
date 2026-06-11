@@ -626,6 +626,9 @@ class ChartView {
 
         this.loadPresetBtn =
              document.getElementById("loadPresetBtn");
+
+        this.guideBtn =
+            document.getElementById("guideBtn");
     }
 
     /* ==========================================
@@ -1061,6 +1064,69 @@ class ChartView {
     }
 
     /* ==========================================
+       GUIA DE USO
+    ========================================== */
+
+    showGuide() {
+
+        Swal.fire({
+
+            title: "Guía rápida de uso",
+
+            html:
+                `
+                <div class="guide-modal">
+                    <div class="guide-modal-step">
+                        <span>1</span>
+                        <div>
+                            <b>Prepara los datos</b>
+                            <p>Escribe la función f(x), el intervalo [a, b], el valor inicial x0, la tolerancia y el máximo de iteraciones.</p>
+                        </div>
+                    </div>
+
+                    <div class="guide-modal-step">
+                        <span>2</span>
+                        <div>
+                            <b>Usa un caso de prueba</b>
+                            <p>Si quieres empezar rápido, selecciona un caso y presiona Cargar Caso. El programa llenará los valores automáticamente.</p>
+                        </div>
+                    </div>
+
+                    <div class="guide-modal-step">
+                        <span>3</span>
+                        <div>
+                            <b>Inicia la carrera</b>
+                            <p>Presiona Iniciar Carrera para ver cómo Bisección y Newton-Raphson buscan la raíz en tiempo real.</p>
+                        </div>
+                    </div>
+
+                    <div class="guide-modal-step">
+                        <span>4</span>
+                        <div>
+                            <b>Lee los resultados</b>
+                            <p>La línea blanca es la función, el punto cyan representa Bisección y el punto rojo representa Newton-Raphson.</p>
+                        </div>
+                    </div>
+
+                    <div class="guide-modal-note">
+                        <i class="bi bi-check-circle-fill"></i>
+                        Consejo: para Bisección, f(a) y f(b) deben tener signos diferentes.
+                    </div>
+                </div>
+                `,
+
+            width: 760,
+
+            confirmButtonText:
+                "Entendido",
+
+            background: "#232338",
+
+            color: "#ffffff"
+        });
+    }
+
+    /* ==========================================
        RESETEAR PANEL
     ========================================== */
 
@@ -1155,6 +1221,11 @@ class RaceController {
         this.view.loadPresetBtn.addEventListener(
             "click",
             () => this.loadPreset()
+        );
+
+        this.view.guideBtn.addEventListener(
+            "click",
+            () => this.view.showGuide()
         );
     }
 
